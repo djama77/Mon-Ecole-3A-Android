@@ -35,3 +35,65 @@
   }
   week.addEventListener("change",render);render();renderStatus();
 })();
+
+/* Générateur de fiches hebdomadaires à partir des textes importés */
+(() => {
+ const $=id=>document.getElementById(id),esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const storeKey="mon-ecole-fiches-auto-v1";let db={worksheets:[]};try{db=Object.assign(db,JSON.parse(localStorage.getItem(storeKey))||{});}catch(e){}
+ const file=$("readingSourceFile"),area=$("readingSourceText"),msg=$("readingImportStatus"),list=$("readingGeneratedList");
+ if(!file||!area||!list)return;
+ const stop=new Set("alors au aux avec ce ces dans de des du elle en et eux il ils je la le les leur lui ma mais me même mes moi mon ne nos notre nous on ou par pas pour que qui sa se ses son sur ta te tes toi ton tu un une vos votre vous est sont était avoir être faire plus très comme quand".split(" "));
+ const clean=s=>s.replace(/\u00ad/g,"").replace(/-\s*\n/g,"").replace(/\s+/g," ").trim();
+ function syllabes(mot){
+  let w=mot.toLocaleLowerCase("fr"),v=/[aeiouyàâäéèêëîïôöùûüœ]/i,parts=[],start=0;
+  if(w.length<5)return w;
+  for(let i=1;i<w.length-1;i++){if(v.test(w[i-1])&&!v.test(w[i])&&v.test(w[i+1])){let cut=i;if(i+2<w.length&&!v.test(w[i+1])&&!v.test(w[i+2])&&v.test(w[i+3]||""))cut=i+1;if(cut>start){parts.push(w.slice(start,cut));start=cut;}}}
+  parts.push(w.slice(start));return parts.filter(Boolean).join("·");
+ }
+ function build(text,n,title){
+  const words=text.match(/[A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+(?:['’][A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+)?/g)||[],freq={};
+  words.forEach(x=>{let w=x.toLocaleLowerCase("fr").replace(/[’']/g,"");if(w.length>=4&&!stop.has(w))freq[w]=(freq[w]||0)+1;});
+  const limit=words.length>220?50:30;
+  const selected=Object.entries(freq).sort((a,b)=>b[0].length-a[0].length||b[1]-a[1]||a[0].localeCompare(b[0],"fr")).slice(0,limit).map(([word,count])=>({word,count,syllabes:syllabes(word)}));
+  return {id:"fiche-"+n+"-"+Date.now(),week:Number(n),title:title||"Texte de la semaine "+n,text,words:selected,validated:false};
+ }
+ function render(){
+  const arr=db.worksheets||[];
+  list.innerHTML=arr.length?'<h4>Fiches créées</h4>'+arr.sort((a,b)=>a.week-b.week).map(w=>'<article class="read-auto-card"><b>Semaine '+w.week+' — '+esc(w.title)+'</b><p>'+w.words.length+' mots proposés • '+(w.validated?"Validée":"À vérifier")+'</p><button data-show="'+esc(w.id)+'">Voir la fiche</button><button data-valid="'+esc(w.id)+'">'+(w.validated?"Dévalider":"Valider")+'</button></article>').join(""):'<p class="muted">Aucune fiche créée.</p>';
+  list.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>show(b.dataset.show));
+  list.querySelectorAll("[data-valid]").forEach(b=>b.onclick=()=>{let w=arr.find(x=>x.id===b.dataset.valid);w.validated=!w.validated;save();render();});
+ }
+ function save(){try{localStorage.setItem(storeKey,JSON.stringify(db));}catch(e){}}
+ function show(id){
+  const w=db.worksheets.find(x=>x.id===id);if(!w)return;let old=$("readingSheetPreview");if(old)old.remove();
+  let box=document.createElement("section");box.id="readingSheetPreview";box.className="read-auto-card";
+  box.innerHTML='<h3>Fiche de lecture — Semaine '+w.week+'</h3><h4>'+esc(w.title)+'</h4><p>Je lis les syllabes, je les assemble, puis je lis le mot entier.</p><div class="read-auto-words">'+w.words.map((x,i)=>'<div class="read-auto-word"><span>'+(i+1)+'.</span><strong>'+esc(x.syllabes).replace(/·/g,' – ')+'</strong><p>'+esc(x.word)+'</p><button data-audio="'+esc(x.word)+'">🔊 Écouter</button></div>').join("")+'</div><h4>Je relis le texte</h4><p class="read-source-text">'+esc(w.text)+'</p><p class="muted">Découpage automatique à vérifier par l’enseignant avant utilisation.</p>';
+  list.append(box);box.querySelectorAll("[data-audio]").forEach(b=>b.onclick=()=>{if("speechSynthesis"in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(b.dataset.audio);u.lang="fr-FR";u.rate=.72;speechSynthesis.speak(u);}});box.scrollIntoView({behavior:"smooth"});
+ }
+ file.onchange=async()=>{
+  let f=file.files&&file.files[0];if(!f)return;msg.textContent="Lecture du fichier…";
+  try{
+   if(f.name.toLowerCase().endsWith(".txt")){area.value=clean(await f.text());msg.textContent="Texte importé. Vérifiez les textes et les semaines.";}
+   else{
+    let lib=window.pdfjsLib||window.PDFJS;
+    if(!lib||!lib.getDocument){msg.textContent="Extraction PDF non disponible dans cette version hors ligne. Copiez le texte du manuel dans la zone, ou importez un fichier TXT.";return;}
+    let pdf=await lib.getDocument({data:await f.arrayBuffer()}).promise,pages=[];
+    for(let i=1;i<=pdf.numPages;i++){let p=await pdf.getPage(i),t=await p.getTextContent();pages.push(t.items.map(x=>x.str).join(" "));}
+    area.value=clean(pages.join("\n\n"));msg.textContent=pdf.numPages+" pages extraites. L’application va chercher les titres « Semaine 1 », « Semaine 2 », etc.";
+   }
+  }catch(e){msg.textContent="Import impossible : "+e.message;}
+ };
+ $("readingGenerate").onclick=()=>{
+  let text=area.value.trim();if(text.length<30){msg.textContent="Ajoutez le texte du manuel avant de créer les fiches.";return;}
+  let sections=[...text.matchAll(/(?:^|\n)\s*(?:semaine|sem\.?)\s*(\d{1,2})\s*[:\-–.]?\s*([^\n]*)/gim)];
+  let made=[];
+  if(sections.length>1){
+   for(let i=0;i<sections.length;i++){let start=sections[i].index+sections[i][0].length,end=i+1<sections.length?sections[i+1].index:text.length,body=clean(text.slice(start,end));if(body.length>30)made.push(build(body,sections[i][1],sections[i][2].trim()));}
+  }
+  if(!made.length){let n=Number($("readingSourceWeek").value)||1;made=[build(text,n,$("readingSourceTitle").value.trim())];}
+  made.forEach(w=>{let i=db.worksheets.findIndex(x=>x.week===w.week);if(i>=0)db.worksheets[i]=w;else db.worksheets.push(w);});
+  save();render();msg.textContent=made.length+" fiche(s) créée(s). Vérifiez les mots et les syllabes avant validation.";show(made[0].id);
+ };
+ $("readingPrint").onclick=()=>{if(!$("readingSheetPreview")){msg.textContent="Ouvrez d’abord une fiche.";return;}window.print();};
+ render();
+})();
