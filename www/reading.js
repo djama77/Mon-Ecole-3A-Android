@@ -45,16 +45,33 @@
  const stop=new Set("alors au aux avec ce ces dans de des du elle en et eux il ils je la le les leur lui ma mais me même mes moi mon ne nos notre nous on ou par pas pour que qui sa se ses son sur ta te tes toi ton tu un une vos votre vous est sont était avoir être faire plus très comme quand".split(" "));
  const clean=s=>s.replace(/\u00ad/g,"").replace(/-\s*\n/g,"").replace(/\s+/g," ").trim();
  function syllabes(mot){
-  let w=mot.toLocaleLowerCase("fr"),v=/[aeiouyàâäéèêëîïôöùûüœ]/i,parts=[],start=0;
-  if(w.length<5)return w;
-  for(let i=1;i<w.length-1;i++){if(v.test(w[i-1])&&!v.test(w[i])&&v.test(w[i+1])){let cut=i;if(i+2<w.length&&!v.test(w[i+1])&&!v.test(w[i+2])&&v.test(w[i+3]||""))cut=i+1;if(cut>start){parts.push(w.slice(start,cut));start=cut;}}}
+  const w=String(mot||"").toLocaleLowerCase("fr").replace(/[’']/g,"");
+  const vowels=/[aeiouyàâäéèêëîïôöùûüœ]/;
+  if(w.length<4)return w;
+  const nuclei=[];for(let i=0;i<w.length;i++){if(vowels.test(w[i])){if(i>0&&w[i]==="e"&&w[i-1]==="u")continue;nuclei.push(i);}}
+  if(nuclei.length<2)return w;
+  const cuts=[];
+  for(let n=0;n<nuclei.length-1;n++){
+   const left=nuclei[n],right=nuclei[n+1];let cluster=w.slice(left+1,right);
+   if(!cluster)continue;
+   if(/^(ch|ph|th|gn|qu|br|bl|dr|tr|cr|gr|fr|vr|pr|pl|cl|gl|fl)$/.test(cluster))cuts.push(left+1);
+   else if(cluster.length===1)cuts.push(left+1);
+   else if(cluster.length>=2){
+    const digraph=/^(ch|ph|th|gn|qu)$/;
+    if(digraph.test(cluster))cuts.push(left+1);
+    else cuts.push(right-1);
+   }
+  }
+  let start=0,parts=[];cuts.forEach(c=>{if(c>start&&c<w.length){parts.push(w.slice(start,c));start=c;}});
   parts.push(w.slice(start));return parts.filter(Boolean).join("·");
  }
  function build(text,n,title){
   const words=text.match(/[A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+(?:['’][A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+)?/g)||[],freq={};
-  words.forEach(x=>{let w=x.toLocaleLowerCase("fr").replace(/[’']/g,"");if(w.length>=4&&!stop.has(w))freq[w]=(freq[w]||0)+1;});
-  const limit=words.length>220?50:30;
-  const selected=Object.entries(freq).sort((a,b)=>b[0].length-a[0].length||b[1]-a[1]||a[0].localeCompare(b[0],"fr")).slice(0,limit).map(([word,count])=>({word,count,syllabes:syllabes(word)}));
+  words.forEach(x=>{let w=x.toLocaleLowerCase("fr").replace(/[’']/g,"");if(w.length>=3&&!stop.has(w))freq[w]=(freq[w]||0)+1;});
+  const complexity=/^(ch|ph|th|gn|qu|ill|eill|euil|ail|eil|ouil|tion|sion)|[bcdfghjklmnpqrstvwxz]{3}|[àâäéèêëîïôöùûüœ]/i;
+  const score=word=>{const parts=syllabes(word).split("·").length;const rare=Math.max(0,4-(freq[word]||1));const clusters=(word.match(/[bcdfghjklmnpqrstvwxz]{2,}/gi)||[]).length;return parts*4+Math.min(word.length,12)*0.45+clusters*1.5+(complexity.test(word)?2:0)+rare*0.25;};
+  const limit=40;
+  const selected=Object.entries(freq).sort((a,b)=>score(b[0])-score(a[0])||a[0].localeCompare(b[0],"fr")).slice(0,limit).map(([word,count])=>({word,count,syllabes:syllabes(word)}));
   return {id:"fiche-"+n+"-"+Date.now(),week:Number(n),title:title||"Texte de la semaine "+n,text,words:selected,validated:false};
  }
  function render(){

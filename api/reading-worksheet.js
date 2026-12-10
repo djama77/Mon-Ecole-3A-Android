@@ -13,7 +13,7 @@ module.exports = async function handler(req,res) {
     "Tu es un spécialiste de l'apprentissage initial de la lecture en français pour un enfant de 3e année primaire.",
     "Crée une fiche pédagogique progressive à partir du texte source fourni.",
     "RÈGLE ABSOLUE : conserve exactement le texte source dans originalText. N'ajoute aucun mot au texte et n'invente aucune information.",
-    "Sélectionne 30 mots difficiles si le texte contient moins de 220 mots, ou 50 si le texte contient au moins 220 mots. Tous les mots sélectionnés doivent être présents dans le texte source, en respectant les accents.",
+    "Sélectionne exactement 40 mots parmi les plus difficiles du texte (ou tous les mots admissibles si le texte en contient moins de 40). Priorise les mots multisyllabiques, rares, avec graphies/sons complexes et groupes consonantiques. Évite les mots très courants et simples. Tous les mots doivent apparaître dans le texte source, en respectant les accents. Tous les mots sélectionnés doivent être présents dans le texte source, en respectant les accents.",
     "Pour chaque mot, donne syllables comme tableau de groupes orthographiques adaptés à l'apprentissage. Ne découpe pas les digrammes/trigrammes français qui représentent un son (ou, eau, ch, ph, gn, an, en, on, in, oi, etc.). Si le découpage est incertain, indique un seul groupe et signale l'incertitude dans reason. N'invente jamais une séparation sûre.",
     "Ajoute une phrase d'objectif, 3 à 5 phrases de lecture composées uniquement de mots et d'informations du texte source, 3 à 5 questions de compréhension avec réponses présentes dans le texte, et un programme d'entraînement sur 5 jours.",
     "Réponds uniquement en JSON valide, sans balises Markdown, avec les clés: week (number), title (string), objective (string), originalText (string), words (array of objects {word:string, syllables:string[], reason:string}), sentences (string[]), questions (array of {question:string,answer:string}), weekPlan (array of {day:string,activity:string}).",
@@ -29,7 +29,7 @@ module.exports = async function handler(req,res) {
     parsed.week=week; parsed.originalText=source;
     if(!Array.isArray(parsed.words)||!Array.isArray(parsed.sentences)||!Array.isArray(parsed.questions)||!Array.isArray(parsed.weekPlan)) return res.status(502).json({error:"La fiche générée ne respecte pas le format attendu."});
     const sourceWords=new Set((source.match(/[A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+(?:['’][A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+)?/g)||[]).map(x=>x.toLocaleLowerCase("fr")));
-    parsed.words=parsed.words.filter(w=>w&&typeof w.word==="string"&&sourceWords.has(w.word.toLocaleLowerCase("fr"))&&Array.isArray(w.syllables)).slice(0,50);
+    parsed.words=parsed.words.filter(w=>w&&typeof w.word==="string"&&sourceWords.has(w.word.toLocaleLowerCase("fr"))&&Array.isArray(w.syllables)).slice(0,40);
     if(!parsed.words.length) return res.status(502).json({error:"Aucun mot de la fiche ne correspond exactement au texte fourni. Vérifiez le texte et réessayez."});
     return res.status(200).json(parsed);
   } catch(e) { return res.status(502).json({error:"Impossible de générer une fiche structurée. Réessayez avec un texte plus net."}); }
