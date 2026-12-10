@@ -4,8 +4,12 @@ on:
     branches: [main]
     paths:
       - "www/teacher.js"
+      - "www/reading.js"
+      - "www/reading.css"
+      - "www/reading-ai.js"
       - "www/index.html"
       - "api/teacher.js"
+      - "api/reading-worksheet.js"
       - "vercel.json"
       - ".github/workflows/teacher-checks.yml"
 jobs:
@@ -19,10 +23,19 @@ jobs:
       - name: Vérifier la syntaxe JavaScript
         run: |
           node --check www/teacher.js
+          node --check www/reading.js
+          node --check www/reading-ai.js
           node --check api/teacher.js
+          node --check api/reading-worksheet.js
       - name: Vérifier les éléments d'intégration
         run: |
           grep -q 'teacher.js' www/index.html
+          grep -q 'reading.js' www/index.html
+          grep -q 'reading-ai.js' www/index.html
+          grep -q 'readingAiImage' www/index.html
+          grep -q 'reading-worksheet' www/reading-ai.js
+          grep -q 'TEACHER_API_KEY' api/reading-worksheet.js
+          grep -q 'reading.css' www/index.html
           grep -q 'TEACHER_API_KEY' api/teacher.js
           grep -q 'TEACHER_MODEL' api/teacher.js
           test -f vercel.json

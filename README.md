@@ -51,3 +51,16 @@ Après redéploiement, la version web renseigne automatiquement `/api/teacher`. 
 ### Limites à connaître
 
 L'OCR actuel vise principalement le texte latin ; l'arabe manuscrit, les schémas et les tableaux complexes peuvent nécessiter une transcription ou une vérification manuelle. Le PDF doit contenir du texte extractible : un PDF constitué uniquement de pages scannées devra être converti en images et reconnu par OCR dans une évolution ultérieure. Les PDF des guides CRIPEN restent facultatifs pour ce mode : l'élève peut importer son propre document.
+
+## Générateur IA de fiches de lecture
+
+Dans le module **Créer une fiche de lecture avec l'IA** :
+- l'élève ou l'adulte peut photographier une page ou choisir une image sur Android ; le plugin ML Kit local extrait le texte ;
+- le texte peut aussi être collé directement, y compris depuis un document numérique ;
+- l'adulte corrige le texte reconnu, indique la semaine et le titre, puis lance la génération IA ;
+- le serveur propose les mots difficiles, les syllabes, des phrases, des questions de compréhension et un programme sur cinq jours ;
+- la fiche doit être relue et validée par un adulte avant impression PDF.
+
+La génération utilise la route `/api/reading-worksheet` et les mêmes variables serveur que le professeur numérique : `TEACHER_API_KEY`, `TEACHER_MODEL` et, facultativement, `TEACHER_API_BASE_URL`. Aucune clé secrète n'est stockée dans l'APK. Le mode photo OCR dépend du plugin Android ML Kit ; dans un navigateur web sans plugin natif, collez le texte reconnu.
+
+**Limites pédagogiques :** l'OCR peut confondre des lettres ; le choix des mots et le découpage en syllabes proposés par l'IA peuvent comporter des erreurs. L'adulte doit vérifier le texte, les mots et les syllabes. La génération IA nécessite une connexion au serveur configuré ; la reconnaissance OCR Android reste locale.

@@ -1,5 +1,6 @@
 {
   "functions": {
+    "api/reading-worksheet.js": { "maxDuration": 30 },
     "api/teacher.js": {
       "maxDuration": 30
     }
