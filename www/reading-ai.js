@@ -39,8 +39,18 @@
     const source = textArea.value.trim();
     if (source.length < 25) { status.textContent = "Ajoutez un texte suffisamment complet, par photo ou copier-coller."; return; }
     status.textContent = "L’IA analyse le texte et prépare la fiche…"; result.innerHTML = "";
-    const endpoint = (location.hostname==="localhost" || location.hostname==="127.0.0.1") ? "" : location.origin + "/api/reading-worksheet";
-    if (!endpoint) { status.textContent = "Déployez le serveur IA et configurez TEACHER_API_KEY et TEACHER_MODEL pour activer la génération."; return; }
+    const configured = $("readingAiEndpoint")?.value.trim();
+    let endpoint = "";
+    if (configured) {
+      try {
+        const base = new URL(configured);
+        if (base.protocol !== "https:" && base.hostname !== "localhost" && base.hostname !== "127.0.0.1") throw new Error("Utilisez une adresse HTTPS pour le serveur IA.");
+        endpoint = base.href.replace(/\\/$/, "").replace(/\\/api\\/(teacher|reading-worksheet)$/, "") + "/api/reading-worksheet";
+      } catch (e) { status.textContent = e.message || "Adresse du serveur IA invalide."; return; }
+    } else if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+      endpoint = location.origin + "/api/reading-worksheet";
+    }
+    if (!endpoint) { status.textContent = "Saisissez l’adresse HTTPS de votre serveur Vercel dans le champ « Adresse du serveur IA »."; return; }
     try {
       const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:source,week:Number($("readingAiWeek").value)||1,title:$("readingAiTitle").value.trim()})});
       const data = await response.json().catch(()=>({}));
