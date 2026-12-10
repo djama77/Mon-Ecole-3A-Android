@@ -8,3 +8,11 @@
 .read-auto-word strong{font-size:20px;letter-spacing:1px}.read-auto-word p{font-size:20px;font-weight:700;margin:5px}
 .read-source-text{font-size:19px;line-height:1.7;white-space:pre-wrap}
 @media print{body *{visibility:hidden!important}#readingSheetPreview,#readingSheetPreview *{visibility:visible!important}#readingSheetPreview{position:absolute;left:0;top:0;width:100%;border:0}}
+
+@media print{
+  body *{visibility:hidden!important}
+  #readingAiPrintable,#readingAiPrintable *{visibility:visible!important}
+  #readingAiPrintable{position:absolute;left:0;top:0;width:100%;border:0;background:#fff!important}
+  #readingAiPrintable .read-auto-words{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  #readingAiPrintable .read-auto-word{break-inside:avoid}
+}
