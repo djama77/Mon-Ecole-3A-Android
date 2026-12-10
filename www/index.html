@@ -9,7 +9,7 @@
 <label>Ou coller le texte du livre <textarea id="readingAiText" rows="9" placeholder="Collez ici le texte exact du livre…"></textarea></label>
 <p class="muted">Astuce : vous pouvez aussi coller une image copiée dans cette zone.</p>
 <div class="row"><label>Semaine <input id="readingAiWeek" type="number" min="1" max="52" value="1"></label><label>Titre (facultatif) <input id="readingAiTitle" type="text" placeholder="Titre du texte"></label></div>
-<div class="row"><button id="readingAiGenerate" type="button">Analyser et créer la fiche</button><button id="readingAiPrint" type="button">Imprimer / PDF</button></div>
+<label>Adresse du serveur IA <input id="readingAiEndpoint" type="url" placeholder="https://votre-application.vercel.app/api/teacher"></label><p class="muted">Dans l’application Android, indiquez l’adresse HTTPS du serveur Vercel. La même adresse sert au professeur numérique et aux fiches de lecture.</p><div class="row"><button id="readingAiGenerate" type="button">Analyser et créer la fiche</button><button id="readingAiPrint" type="button">Imprimer / PDF</button></div>
 <p id="readingAiStatus" class="muted" aria-live="polite">En attente du texte ou d’une photo.</p>
 <div id="readingAiResult" aria-live="polite"></div>
 </div>
