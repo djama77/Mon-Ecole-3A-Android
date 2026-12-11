@@ -1,5 +1,7 @@
 name: Android APK hors ligne
 on:
+  push:
+    branches: [feature/parcours-lecture-syllabique]
   workflow_dispatch:
     inputs:
       include_guides:
