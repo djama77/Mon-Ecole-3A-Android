@@ -1,8 +1,12 @@
 name: Android APK hors ligne
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
+    inputs:
+      include_guides:
+        description: "Inclure les sept guides PDF CRIPEN (les fichiers doivent être présents dans www/guides/)"
+        required: true
+        type: boolean
+        default: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,11 +26,15 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_HOME"
           test -d "$ANDROID_HOME" || exit 1
           echo "y" | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
-      - name: Vérifier les sept PDF
+      - name: Vérifier les sept PDF CRIPEN
+        if: ${{ inputs.include_guides }}
         run: |
           for f in francais mathematiques arabe anglais sciences emci histoire_geographie; do
             test -s "www/guides/$f.pdf" || { echo "::error::Guide manquant: www/guides/$f.pdf"; exit 1; }
           done
+      - name: Signaler une compilation sans guides PDF
+        if: ${{ !inputs.include_guides }}
+        run: echo "::notice::APK de test sans les sept guides PDF CRIPEN. Les modules de lecture intégrés restent disponibles."
       - name: Install dependencies
         run: npm install
       - name: Prepare offline assets
@@ -41,3 +49,4 @@ jobs:
         with:
           name: Mon_Ecole_3A_V3_Android_APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
