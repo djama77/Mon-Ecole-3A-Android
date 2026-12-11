@@ -68,11 +68,11 @@ La génération utilise la route `/api/reading-worksheet` et les mêmes variable
 
 ## Parcours syllabique progressif
 
-Le module **Mon parcours de lecture syllabique** complète le parcours débutant existant. Il propose huit étapes originales : voyelles, consonnes simples, fusion syllabique, sons complexes (ou, ch, an, on, in), mots, phrases, petite histoire et compréhension.
+Le module **Mon parcours de lecture syllabique** complète le parcours débutant existant. Il propose huit étapes originales : voyelles, consonnes simples, fusion syllabique, sons complexes (ou, ch) et le son [ɛ̃] écrit in/ain/ein, mots, phrases, petite histoire et compréhension.
 
 - Écoute des lettres, syllabes, mots et histoires avec la synthèse vocale disponible sur l'appareil.
 - Exercices de compréhension avec retour immédiat.
 - Progression enregistrée localement sur l'appareil (localStorage).
 - Séances courtes recommandées : 10 à 15 minutes, accompagnées par un adulte.
 - Contenus originaux inspirés des principes pédagogiques syllabiques ; aucun texte ou page de méthode commerciale n'est reproduit.
-- Le parcours complète le manuel CRIPEN et ne le remplace pas. L'ordre des sons doit être rapproché de la progression réellement suivie en classe.
+- Le parcours complète le manuel CRIPEN et ne le remplace pas. L'ordre des sons doit être rapproché de la progression réellement suivie en classe, notamment des textes et sons travaillés dans *La Caravane de français – 2ème année* (CRIPEN).
