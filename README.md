@@ -64,3 +64,15 @@ Dans le module **Créer une fiche de lecture avec l'IA** :
 La génération utilise la route `/api/reading-worksheet` et les mêmes variables serveur que le professeur numérique : `TEACHER_API_KEY`, `TEACHER_MODEL` et, facultativement, `TEACHER_API_BASE_URL`. Aucune clé secrète n'est stockée dans l'APK. Le mode photo OCR dépend du plugin Android ML Kit ; dans un navigateur web sans plugin natif, collez le texte reconnu.
 
 **Limites pédagogiques :** l'OCR peut confondre des lettres ; le choix des mots et le découpage en syllabes proposés par l'IA peuvent comporter des erreurs. L'adulte doit vérifier le texte, les mots et les syllabes. La génération IA nécessite une connexion au serveur configuré ; la reconnaissance OCR Android reste locale.
+
+
+## Parcours syllabique progressif
+
+Le module **Mon parcours de lecture syllabique** complète le parcours débutant existant. Il propose huit étapes originales : voyelles, consonnes simples, fusion syllabique, sons complexes (ou, ch, an, on, in), mots, phrases, petite histoire et compréhension.
+
+- Écoute des lettres, syllabes, mots et histoires avec la synthèse vocale disponible sur l'appareil.
+- Exercices de compréhension avec retour immédiat.
+- Progression enregistrée localement sur l'appareil (localStorage).
+- Séances courtes recommandées : 10 à 15 minutes, accompagnées par un adulte.
+- Contenus originaux inspirés des principes pédagogiques syllabiques ; aucun texte ou page de méthode commerciale n'est reproduit.
+- Le parcours complète le manuel CRIPEN et ne le remplace pas. L'ordre des sons doit être rapproché de la progression réellement suivie en classe.
