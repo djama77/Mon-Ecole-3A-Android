@@ -4,6 +4,7 @@
   if (!root) return;
   const $ = (id) => document.getElementById(id);
   const feedback = $("speechiFeedback");
+  if (feedback) feedback.setAttribute("aria-live", "polite");
   const progressNode = $("speechiProgress");
   const lessonSelect = $("speechiSound");
   const activity = $("speechiActivity");
@@ -21,7 +22,7 @@
   const sound = () => sounds.find(x => x.id === lessonSelect.value) || sounds[0];
   function save() {
     try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (_) {}
-    progressNode.textContent = "Sons travaillés : " + state.completed.length + " / " + sounds.length + " · Réussites : " + Object.values(state.scores).reduce((a,b)=>a+b,0);
+    progressNode.textContent = "Sons maîtrisés : " + state.completed.length + " / " + sounds.length + " · Réussites : " + Object.values(state.scores).reduce((a,b)=>a+b,0);
   }
   function say(value) {
     if (!("speechSynthesis" in window)) { feedback.textContent = "La lecture audio n’est pas disponible sur cet appareil."; return; }
@@ -85,8 +86,8 @@
       const yes=node("button","speechi-mini","Oui"); yes.type="button";
       const no=node("button","speechi-mini speechi-muted","Non"); no.type="button";
       const contains=s.soundWords.includes(word);
-      yes.addEventListener("click",()=>record(contains,contains?"Exact ! Le son est bien présent.":"Écoute encore le mot."));
-      no.addEventListener("click",()=>record(!contains,!contains?"Exact ! Ce mot ne contient pas le son.":"Réécoute : le son est présent."));
+      yes.addEventListener("click",()=>record(contains,contains?"Exact ! Le son est bien présent.":"Écoute encore le mot.","phoneme"));
+      no.addEventListener("click",()=>record(!contains,!contains?"Exact ! Ce mot ne contient pas le son.":"Réécoute : le son est présent.","phoneme"));
       row.append(play,yes,no); graph.append(row);
     });
     activity.append(graph);
