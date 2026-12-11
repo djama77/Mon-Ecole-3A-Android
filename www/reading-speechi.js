@@ -129,7 +129,8 @@
     domino.append(target,tiles,built,check,reset); activity.append(domino);
 
     const wordCard=card("4. 1000 mots – Je lis et je mémorise","Lis les mots, écoute-les, puis observe leur découpage syllabique.");
-    const completeWordList = s.words.concat(extraWords[s.id] || []);\n    completeWordList.slice(0,currentLevel().wordCount).forEach(pair=>{
+    const completeWordList = s.words.concat(extraWords[s.id] || []);
+    completeWordList.slice(0,currentLevel().wordCount).forEach(pair=>{
       const row=node("div","speechi-word-row");
       const label=node("div","speechi-word-label");
       label.append(node("strong","",pair[0]),node("span","",pair[1]));
@@ -161,7 +162,8 @@
     vocab.append(input,verify);activity.append(vocab);
     save();
   }
-  Object.entries(levels).forEach(([id,item])=>{const o=node("option","",item.label);o.value=id;levelSelect.append(o);});\n  sounds.forEach(s=>{const o=node("option","",s.label);o.value=s.id;lessonSelect.append(o);});
+  Object.entries(levels).forEach(([id,item])=>{const o=node("option","",item.label);o.value=id;levelSelect.append(o);});
+  sounds.forEach(s=>{const o=node("option","",s.label);o.value=s.id;lessonSelect.append(o);});
   lessonSelect.addEventListener("change",render);
   render();
 })();
