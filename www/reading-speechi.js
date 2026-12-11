@@ -16,7 +16,7 @@
     {id:"ch",label:"CH – ch",phoneme:"ch",words:[["cheval","che-val"],["chemin","che-min"],["chocolat","cho-co-lat"],["chapeau","cha-peau"]],syllables:["che","val","min","cho","co","lat","cha","peau"],target:"cheval",soundWords:["cheval","chemin","chapeau"],otherWords:["poule","ballon","lune"],graphemes:["ch","gn","ph","ou"],answer:"ch"},
     {id:"in",label:"IN – in",phoneme:"in",words:[["lapin","la-pin"],["matin","ma-tin"],["jardin","jar-din"],["sapin","sa-pin"]],syllables:["la","pin","ma","tin","jar","din","sa","pin"],target:"lapin",soundWords:["lapin","matin","sapin"],otherWords:["poule","ballon","cheval"],graphemes:["in","an","oi","ou"],answer:"in"}
   ];
-  let state = {completed:[], scores:{}, selected:[], writing:false};
+  let state = {completed:[], scores:{}, tasks:{}, selected:[], writing:false};
   try { state = Object.assign(state, JSON.parse(localStorage.getItem(storageKey)) || {}); } catch (_) {}
   const sound = () => sounds.find(x => x.id === lessonSelect.value) || sounds[0];
   function save() {
@@ -40,21 +40,26 @@
     if (description) box.append(node("p","speechi-help",description));
     return box;
   }
-  function record(ok, message) {
+  function record(ok, message, task) {
     feedback.textContent = message;
     feedback.className = ok ? "speechi-good" : "speechi-retry";
     if (ok) {
       const id = sound().id;
       state.scores[id] = (state.scores[id] || 0) + 1;
-      if (!state.completed.includes(id)) state.completed.push(id);
+      if (task) {
+        state.tasks[id] = state.tasks[id] || [];
+        if (!state.tasks[id].includes(task)) state.tasks[id].push(task);
+        const required = ["grapheme","phoneme","domino","vocabulary"];
+        if (required.every(item => state.tasks[id].includes(item)) && !state.completed.includes(id)) state.completed.push(id);
+      }
       save();
     }
   }
-  function choiceButtons(parent, values, correct, prompt) {
+  function choiceButtons(parent, values, correct, prompt, task) {
     const choices = node("div","speechi-choices");
     values.forEach(value => {
       const b = node("button","speechi-choice",value); b.type="button";
-      b.addEventListener("click",()=>record(value===correct,value===correct?"Bravo ! Bonne réponse.": "Essaie encore. Écoute et observe le mot."));
+      b.addEventListener("click",()=>record(value===correct,value===correct?"Bravo ! Bonne réponse.": "Essaie encore. Écoute et observe le mot.",task));
       choices.append(b);
     });
     parent.append(node("p","",prompt),choices);
@@ -70,7 +75,7 @@
     hero.append(listen); intro.append(hero); activity.append(intro);
 
     const g = card("1. GraphoGame – J’associe le son et les lettres","Quel groupe de lettres écrit le son étudié ?");
-    choiceButtons(g,s.graphemes,s.answer,"Choisis la bonne graphie :");
+    choiceButtons(g,s.graphemes,s.answer,"Choisis la bonne graphie :","grapheme");
     activity.append(g);
 
     const graph = card("2. Graphonémo – J’entends le son dans un mot","Écoute chaque mot, puis indique s’il contient le son " + s.label + ".");
