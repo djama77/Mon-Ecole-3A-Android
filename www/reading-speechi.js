@@ -32,6 +32,14 @@
     in: [["singe","sin-ge"],["moulin","mou-lin"],["peinture","pein-tu-re"],["ceinture","cein-tu-re"],["voisin","voi-sin"],["coussin","cou-ssin"],["timbre","tim-bre"],["requin","re-quin"],["écrivain","é-cri-vain"],["cousin","cou-sin"],
       ["pain","pain"],["main","main"],["train","train"],["bain","bain"],["chemin","che-min"],["plein","plein"],["frein","frein"],["grain","grain"],["copain","co-pain"],["demain","de-main"],["magasin","ma-ga-sin"],["médecin","mé-de-cin"],["quinze","quin-ze"],["cinq","cinq"],["prince","prin-ce"],["fin","fin"],["faim","faim"],["vin","vin"],["dessin","des-sin"],["malin","ma-lin"],["lapine","la-pi-ne"],["imprimé","im-pri-mé"],["important","im-por-tant"],["simple","sim-ple"],["impossible","im-pos-si-ble"],["ceinture","cein-tu-re",["pintade","pin-ta-de"],["sincère","sin-cè-re"],["linge","lin-ge"],["invité","in-vi-té"],["institut","ins-ti-tut"],["intérieur","in-té-rieur"],["indice","in-di-ce"],["finir","fi-nir"],["cintre","cin-tre"],["insecte","in-sec-te"],["lingot","lin-got"]]]
   };
+  const shortStories = {
+    ou:{icon:"🐺",title:"Le loup et la roue",text:"Un loup trouve une roue près du moulin. Il pousse la roue jusqu’au vieux pont, puis il rejoint sa troupe.",questions:[{q:"Que trouve le loup ?",choices:["Une roue","Un ballon","Un chapeau"],answer:"Une roue"},{q:"Où pousse-t-il la roue ?",choices:["Près du marché","Jusqu’au vieux pont","Dans la maison"],answer:"Jusqu’au vieux pont"}]},
+    oi:{icon:"🐦",title:"L’oiseau du roi",text:"Le roi voit un oiseau sur le toit. L’oiseau prend une noix, puis s’envole près des bois.",questions:[{q:"Que voit le roi ?",choices:["Un poisson","Un oiseau","Un mouton"],answer:"Un oiseau"},{q:"Que prend l’oiseau ?",choices:["Une noix","Une fleur","Une roue"],answer:"Une noix"}]},
+    an:{icon:"🌳",title:"Dans le grand champ",text:"L’enfant marche dans un grand champ. Il chante avec sa tante et plante une graine près du banc.",questions:[{q:"Où marche l’enfant ?",choices:["Dans un grand champ","Dans la cuisine","Sur un bateau"],answer:"Dans un grand champ"},{q:"Que plante-t-il ?",choices:["Un arbre déjà grand","Une graine","Une lampe"],answer:"Une graine"}]},
+    on:{icon:"🎈",title:"Le ballon de Simon",text:"Simon joue avec son ballon près de la maison. Le ballon tombe dans un carton, et Simon le retrouve avec son oncle.",questions:[{q:"Avec quoi joue Simon ?",choices:["Un ballon","Un livre","Un vélo"],answer:"Un ballon"},{q:"Où tombe le ballon ?",choices:["Dans un carton","Dans la rivière","Sur le toit"],answer:"Dans un carton"}]},
+    ch:{icon:"🐴",title:"Le cheval de Charlie",text:"Charlie brosse son cheval blanc. Le cheval marche jusqu’au champ, puis boit près d’une petite chèvre.",questions:[{q:"Que brosse Charlie ?",choices:["Son cheval","Sa chaussure","Son chapeau"],answer:"Son cheval"},{q:"Où marche le cheval ?",choices:["Jusqu’au champ","Dans la classe","Au marché"],answer:"Jusqu’au champ"}]},
+    in:{icon:"🐰",title:"Le lapin du jardin",text:"Le lapin sort le matin dans le jardin. Il voit un petit insecte près du sapin et rejoint son copain.",questions:[{q:"Quand le lapin sort-il ?",choices:["Le soir","Le matin","À minuit"],answer:"Le matin"},{q:"Que voit-il près du sapin ?",choices:["Un insecte","Un poisson","Un cheval"],answer:"Un insecte"}]}
+  };
   const levelSelect = $("speechiLevel");
   const levels = {beginner:{label:"Débutant",wordCount:4,choiceCount:2},intermediate:{label:"Intermédiaire",wordCount:7,choiceCount:3},advanced:{label:"Confirmé",wordCount:14,choiceCount:4},complete:{label:"Banque complète — 50 mots",wordCount:50,choiceCount:4}};
   const currentLevel = () => levels[levelSelect.value] || levels.beginner;
@@ -166,6 +174,17 @@
     const input=node("input","speechi-answer");input.type="text";input.autocomplete="off";input.placeholder="Écris ta réponse";
     const verify=node("button","speechi-action","Vérifier le mot");verify.type="button";verify.addEventListener("click",()=>record(input.value.trim().toLocaleUpperCase("fr-FR")===answer,input.value.trim().toLocaleUpperCase("fr-FR")===answer?"Bravo ! Tu as trouvé le mot.":"Relis l’indice et essaie encore."));
     vocab.append(input,verify);activity.append(vocab);
+
+    const story=shortStories[s.id];
+    const storyCard=card("7. Petite histoire — Je lis et je comprends", "Lis seul ou écoute l’histoire. Puis réponds aux deux questions.");
+    const storyHero=node("div","speechi-story-hero");
+    const picture=node("span","speechi-story-picture",story.icon);picture.setAttribute("role","img");picture.setAttribute("aria-label","Illustration symbolique : "+story.title);
+    storyHero.append(picture,node("strong","",story.title));
+    const storyText=node("p","speechi-story-text",story.text);
+    const storyListen=node("button","speechi-secondary","🔊 Écouter l’histoire");storyListen.type="button";storyListen.addEventListener("click",()=>say(story.title+". "+story.text));
+    storyCard.append(storyHero,storyText,storyListen);
+    story.questions.forEach((question,index)=>choiceButtons(storyCard,question.choices,question.answer,(index+1)+". "+question.q));
+    activity.append(storyCard);
     save();
   }
   Object.entries(levels).forEach(([id,item])=>{const o=node("option","",item.label);o.value=id;levelSelect.append(o);});
