@@ -17,12 +17,27 @@
     {id:"ch",label:"CH – ch",phoneme:"ch",words:[["cheval","che-val"],["chemin","che-min"],["chocolat","cho-co-lat"],["chapeau","cha-peau"]],syllables:["che","val","min","cho","co","lat","cha","peau"],target:"cheval",soundWords:["cheval","chemin","chapeau"],otherWords:["poule","ballon","lune"],graphemes:["ch","gn","ph","ou"],answer:"ch"},
     {id:"in",label:"IN – in",phoneme:"in",words:[["lapin","la-pin"],["matin","ma-tin"],["jardin","jar-din"],["sapin","sa-pin"]],syllables:["la","pin","ma","tin","jar","din","sa","pin"],target:"lapin",soundWords:["lapin","matin","sapin"],otherWords:["poule","ballon","cheval"],graphemes:["in","an","oi","ou"],answer:"in"}
   ];
-  let state = {completed:[], scores:{}, tasks:{}, selected:[], writing:false};
+
+  const extraWords = {
+    ou: [["genou","ge-nou"],["hibou","hi-bou"],["bijou","bi-jou"],["caillou","cail-lou"],["couleur","cou-leur"],["poussin","pou-ssin"],["fourmi","four-mi"],["couronne","cou-ronne"],["moulin","mou-lin"],["bouchon","bou-chon"]],
+    oi: [["étoile","é-toi-le"],["armoire","ar-moi-re"],["histoire","his-toi-re"],["trois","trois"],["doigt","doigt"],["froid","froid"],["croissant","crois-sant"],["boisson","bois-son"],["miroir","mi-roir"],["toiture","toi-tu-re"]],
+    an: [["enfant","en-fant"],["chanteur","chan-teur"],["dimanche","di-man-che"],["manteau","man-teau"],["lampe","lam-pe"],["dans","dans"],["ruban","ru-ban"],["branche","bran-che"],["chambre","cham-bre"],["danse","dan-se"]],
+    on: [["cochon","co-chon"],["savon","sa-von"],["chanson","chan-son"],["pont","pont"],["rond","rond"],["concombre","con-com-bre"],["oncle","on-cle"],["montagne","mon-ta-gne"],["réponse","ré-pon-se"],["maison","mai-son"]],
+    ch: [["machine","ma-chi-ne"],["marché","mar-ché"],["vache","va-che"],["bûche","bû-che"],["fourchette","four-chette"],["chouette","chou-ette"],["chemise","che-mi-se"],["rocher","ro-cher"],["cheminée","che-mi-née"],["riche","ri-che"]],
+    in: [["singe","sin-ge"],["moulin","mou-lin"],["peinture","pein-tu-re"],["ceinture","cein-tu-re"],["voisin","voi-sin"],["coussin","cou-ssin"],["timbre","tim-bre"],["sapin","sa-pin"],["pinceau","pin-ceau"],["matinée","ma-ti-née"]]
+  };
+  const levelSelect = $("speechiLevel");
+  const levels = {beginner:{label:"Débutant",wordCount:4,choiceCount:2},intermediate:{label:"Intermédiaire",wordCount:7,choiceCount:3},advanced:{label:"Confirmé",wordCount:14,choiceCount:4}};
+  const currentLevel = () => levels[levelSelect.value] || levels.beginner;
+
+  let state = {completed:[], scores:{}, tasks:{}, selected:[], writing:false, level:"beginner"};
   try { state = Object.assign(state, JSON.parse(localStorage.getItem(storageKey)) || {}); } catch (_) {}
   const sound = () => sounds.find(x => x.id === lessonSelect.value) || sounds[0];
+  if (state.level && levelSelect) levelSelect.value = state.level;
+  levelSelect.addEventListener("change",()=>{state.level=levelSelect.value;save();render();});
   function save() {
     try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (_) {}
-    progressNode.textContent = "Sons maîtrisés : " + state.completed.length + " / " + sounds.length + " · Réussites : " + Object.values(state.scores).reduce((a,b)=>a+b,0);
+    progressNode.textContent = "Sons maîtrisés : " + state.completed.length + " / " + sounds.length + " · Niveau : " + currentLevel().label + " · Réussites : " + Object.values(state.scores).reduce((a,b)=>a+b,0);
   }
   function say(value) {
     if (!("speechSynthesis" in window)) { feedback.textContent = "La lecture audio n’est pas disponible sur cet appareil."; return; }
@@ -76,7 +91,7 @@
     hero.append(listen); intro.append(hero); activity.append(intro);
 
     const g = card("1. GraphoGame – J’associe le son et les lettres","Quel groupe de lettres écrit le son étudié ?");
-    choiceButtons(g,s.graphemes,s.answer,"Choisis la bonne graphie :","grapheme");
+    choiceButtons(g,s.graphemes.slice(0,currentLevel().choiceCount),s.answer,"Choisis la bonne graphie :","grapheme");
     activity.append(g);
 
     const graph = card("2. Graphonémo – J’entends le son dans un mot","Écoute chaque mot, puis indique s’il contient le son " + s.label + ".");
@@ -114,7 +129,7 @@
     domino.append(target,tiles,built,check,reset); activity.append(domino);
 
     const wordCard=card("4. 1000 mots – Je lis et je mémorise","Lis les mots, écoute-les, puis observe leur découpage syllabique.");
-    s.words.forEach(pair=>{
+    const completeWordList = s.words.concat(extraWords[s.id] || []);\n    completeWordList.slice(0,currentLevel().wordCount).forEach(pair=>{
       const row=node("div","speechi-word-row");
       const label=node("div","speechi-word-label");
       label.append(node("strong","",pair[0]),node("span","",pair[1]));
@@ -146,7 +161,7 @@
     vocab.append(input,verify);activity.append(vocab);
     save();
   }
-  sounds.forEach(s=>{const o=node("option","",s.label);o.value=s.id;lessonSelect.append(o);});
+  Object.entries(levels).forEach(([id,item])=>{const o=node("option","",item.label);o.value=id;levelSelect.append(o);});\n  sounds.forEach(s=>{const o=node("option","",s.label);o.value=s.id;lessonSelect.append(o);});
   lessonSelect.addEventListener("change",render);
   render();
 })();
