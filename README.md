@@ -115,3 +115,17 @@ La première banque de démonstration couvre six sons : OU, OI, AN, ON, CH et IN
 - La synthèse vocale dépend de la présence d'une voix française sur l'appareil.
 
 **Contrôles à effectuer avant diffusion :** revue par un enseignant, vérification des découpages syllabiques et des distracteurs, tests mobiles Android et tests du workflow de compilation APK.
+
+
+## Atelier interactif de lecture — niveaux progressifs
+
+Le module `www/reading-speechi.js` propose un atelier autonome, utilisable au tactile :
+- Trois niveaux : **Débutant**, **Intermédiaire** et **Confirmé**. Le niveau choisi est mémorisé sur l'appareil.
+- Six familles de sons/graphies de démonstration : OU, OI, AN, ON, CH et IN.
+- Une banque initiale de **84 entrées mot/découpage** (mots de base et mots complémentaires), avec écoute via la synthèse vocale française disponible sur l'appareil.
+- Association graphème/son, repérage du son dans un mot, construction d'un mot par sélection de syllabes, vocabulaire et tracé libre au doigt.
+- La progression d'un son n'est marquée comme maîtrisée qu'après réussite des quatre activités principales ; les résultats restent locaux à l'appareil.
+
+### Précautions pédagogiques
+
+Cette banque est une première sélection de démonstration, pas encore une banque exhaustive de 300 mots. Les découpages syllabiques sont des aides de lecture indicatives : ils doivent être relus et validés par un enseignant selon la progression CRIPEN et les objectifs de la séance. La synthèse vocale dépend des voix installées sur Android. Aucun code, enregistrement ou visuel propriétaire des applications citées en inspiration n'est repris.
