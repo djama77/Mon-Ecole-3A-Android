@@ -45,7 +45,7 @@
       try {
         const base = new URL(configured);
         if (base.protocol !== "https:" && base.hostname !== "localhost" && base.hostname !== "127.0.0.1") throw new Error("Utilisez une adresse HTTPS pour le serveur IA.");
-        endpoint = base.href.replace(/\\/$/, "").replace(/\\/api\\/(teacher|reading-worksheet)$/, "") + "/api/reading-worksheet";
+        endpoint = base.href.replace(/\/$/, "").replace(/\/api\/(teacher|reading-worksheet)$/, "") + "/api/reading-worksheet";
       } catch (e) { status.textContent = e.message || "Adresse du serveur IA invalide."; return; }
     } else if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
       endpoint = location.origin + "/api/reading-worksheet";

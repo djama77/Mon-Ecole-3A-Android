@@ -16,3 +16,21 @@
   #readingAiPrintable .read-auto-words{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   #readingAiPrintable .read-auto-word{break-inside:avoid}
 }
+
+
+/* Parcours syllabique progressif */
+#syllabicReading{border:2px solid #e6c96f;background:#fffdf5}
+#syllabicReading h2{color:#684b13}
+.syllabic-card{background:#fff;border:1px solid #eadcae;border-radius:12px;padding:13px;margin:12px 0}
+.syllabic-card h4{margin:0 0 8px;color:#684b13}
+.syllabic-help{font-size:14px;color:#5d6470}
+.syllabic-items{display:flex;flex-wrap:wrap;gap:8px}
+.syllabic-tile{min-width:58px;font-size:23px;font-weight:800;background:#fff2c7;color:#33270c;border:2px solid #dfbf59}
+.syllabic-choice{background:#edf5ff;color:#173b5b;border:2px solid #a8c9e4}
+.syllabic-story{font-size:23px;line-height:1.7;font-weight:650;background:#fff8df;padding:12px;border-radius:9px}
+.syllabic-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.syllabic-secondary{background:#536b7d}
+.syllabic-correct{color:#176b36;font-weight:700}
+.syllabic-retry{color:#8b4d00;font-weight:700}
+#syllabicLesson{width:100%;margin:8px 0}
+@media print{#syllabicReading button{display:none!important}}
