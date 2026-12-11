@@ -91,3 +91,27 @@ Un module complémentaire est disponible dans `www/reading-cripen-2e.js` et int�
 Références pédagogiques de conception : manuel CRIPEN 2ème année, édition 2020, et Livret d’activités Français 2ème année, édition 2021. Ce module est un complément d’entraînement et doit être utilisé en cohérence avec la progression de la classe.
 
 **À vérifier avant diffusion :** revue pédagogique des formulations et exercices, tests dans le navigateur et sur APK Android, puis vérification de l’audio et de la sauvegarde locale.
+
+
+## Atelier interactif de lecture — inspirations Speechi Connect
+
+Le module `www/reading-speechi.js` ajoute un atelier de jeux originaux inspirés des familles d'activités présentées dans l'article Speechi Connect : GraphoGame, Graphonémo, Domino des mots et 1000 mots. Il est intégré à `www/index.html` et utilise `www/reading-speechi.css`.
+
+Activités disponibles :
+- **Association son/graphie** : reconnaître la graphie correspondant au son étudié.
+- **Repérage phonologique** : écouter des mots et indiquer si le son est présent.
+- **Domino de syllabes** : assembler des syllabes pour construire un mot.
+- **Lecture de mots** : écouter les mots et observer leur découpage syllabique.
+- **Geste graphique** : tracer les lettres ou graphèmes au doigt ou à la souris sur une zone de dessin.
+- **Défi vocabulaire** : retrouver un mot à partir d'un indice.
+
+La première banque de démonstration couvre six sons : OU, OI, AN, ON, CH et IN. Les choix, retours immédiats, audio par synthèse vocale et progression locale sont interactifs. La zone d'écriture fonctionne au pointeur (tactile ou souris).
+
+**Limites de cette première version :**
+- Il s'agit d'une implémentation originale des mécanismes pédagogiques, pas du clonage du code, des écrans, des sons, des images ou des contenus propriétaires de Speechi, GraphoGame, Graphonémo ou 1000 mots.
+- La progression de ces six sons est une base de démonstration ; elle doit être harmonisée avec le guide du maître et le livret CRIPEN de 2e année avant généralisation.
+- La zone de tracé permet l'entraînement libre, mais ne reconnaît pas encore la qualité du geste ni l'ordre des traits.
+- Les scores sont conservés dans le stockage local du navigateur/appareil ; ils ne sont pas encore synchronisés avec un compte enseignant.
+- La synthèse vocale dépend de la présence d'une voix française sur l'appareil.
+
+**Contrôles à effectuer avant diffusion :** revue par un enseignant, vérification des découpages syllabiques et des distracteurs, tests mobiles Android et tests du workflow de compilation APK.
