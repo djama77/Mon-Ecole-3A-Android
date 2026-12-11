@@ -24,7 +24,7 @@
 .speechi-answer{width:100%;box-sizing:border-box;margin:8px 0;text-transform:uppercase}
 .speechi-good{color:#176b36;font-weight:750;background:#e8f6ec;padding:10px;border-radius:8px}
 .speechi-retry{color:#8b4d00;font-weight:750;background:#fff4df;padding:10px;border-radius:8px}
-#speechiSound{width:100%;margin:8px 0}
+#speechiSound,#speechiLevel{width:100%;margin:8px 0}
 @media(min-width:700px){.speechi-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media print{#speechiReadingLab button{display:none!important}.speechi-canvas{max-height:150px}}
 /* Accessibilité clavier et utilisation sur écran tactile */
