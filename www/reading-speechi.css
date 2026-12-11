@@ -1,0 +1,29 @@
+#speechiReadingLab{border:2px solid #9cc8e7;background:#f4faff}
+#speechiReadingLab h2{color:#124c78}
+.speechi-card{background:#fff;border:1px solid #d5e4ef;border-radius:13px;padding:14px;margin:12px 0}
+.speechi-card h4{margin:0 0 8px;color:#164f7d;font-size:18px}
+.speechi-help{color:#526779;font-size:14px;line-height:1.5}
+.speechi-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#eaf4ff;border-radius:10px;padding:12px}
+.speechi-big{font-size:30px;color:#124c78}
+.speechi-choices,.speechi-tiles{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.speechi-choice,.speechi-tile{background:#fff2c7;color:#33270c;border:2px solid #dfbf59;font-size:22px;font-weight:800;min-width:58px}
+.speechi-word-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #edf1f5}
+.speechi-listen{background:#e8f3ff;color:#123d63;border:1px solid #a8c9e4;flex:1;text-align:left}
+.speechi-mini{background:#e4f4e8;color:#175a31;border:1px solid #a8d1b3}
+.speechi-muted{background:#f1f3f5;color:#46515b;border-color:#cbd2d9}
+.speechi-target{font-size:20px;font-weight:800;color:#174b78}
+.speechi-built{min-height:44px;background:#eef7ff;border:1px dashed #91b9d8;border-radius:8px;padding:10px;margin:8px 0;font-size:20px;font-weight:700}
+.speechi-action{background:#176b45;color:white}
+.speechi-secondary{background:#536b7d;color:white}
+.speechi-tile:disabled{opacity:.35}
+.speechi-word-label{display:flex;flex-direction:column;flex:1;gap:3px}
+.speechi-word-label strong{font-size:21px;color:#173b5b}
+.speechi-word-label span{color:#5d6874;font-size:16px;letter-spacing:1px}
+.speechi-canvas{display:block;width:100%;height:auto;touch-action:none;border:1px solid #c8d8e6;border-radius:10px;background:#eaf3fb;margin:8px 0}
+.speechi-clue{font-size:19px;font-weight:650;background:#fff8df;border-radius:8px;padding:12px}
+.speechi-answer{width:100%;box-sizing:border-box;margin:8px 0;text-transform:uppercase}
+.speechi-good{color:#176b36;font-weight:750;background:#e8f6ec;padding:10px;border-radius:8px}
+.speechi-retry{color:#8b4d00;font-weight:750;background:#fff4df;padding:10px;border-radius:8px}
+#speechiSound{width:100%;margin:8px 0}
+@media(min-width:700px){.speechi-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media print{#speechiReadingLab button{display:none!important}.speechi-canvas{max-height:150px}}
