@@ -122,10 +122,10 @@ La première banque de démonstration couvre six sons : OU, OI, AN, ON, CH et IN
 Le module `www/reading-speechi.js` propose un atelier autonome, utilisable au tactile :
 - Trois niveaux : **Débutant**, **Intermédiaire** et **Confirmé**. Le niveau choisi est mémorisé sur l'appareil.
 - Six familles de sons/graphies de démonstration : OU, OI, AN, ON, CH et IN.
-- Une banque initiale de **84 entrées mot/découpage** (mots de base et mots complémentaires), avec écoute via la synthèse vocale française disponible sur l'appareil.
+- Une banque élargie de **300 entrées mot/découpage** réparties entre six familles de sons (OU, OI, AN, ON, CH et IN), avec écoute via la synthèse vocale française disponible sur l'appareil. Le niveau « Banque complète » affiche jusqu'à 50 entrées par famille.
 - Association graphème/son, repérage du son dans un mot, construction d'un mot par sélection de syllabes, vocabulaire et tracé libre au doigt.
 - La progression d'un son n'est marquée comme maîtrisée qu'après réussite des quatre activités principales ; les résultats restent locaux à l'appareil.
 
 ### Précautions pédagogiques
 
-Cette banque est une première sélection de démonstration, pas encore une banque exhaustive de 300 mots. Les découpages syllabiques sont des aides de lecture indicatives : ils doivent être relus et validés par un enseignant selon la progression CRIPEN et les objectifs de la séance. La synthèse vocale dépend des voix installées sur Android. Aucun code, enregistrement ou visuel propriétaire des applications citées en inspiration n'est repris.
+Cette banque de 300 entrées constitue une base de travail pédagogique. Elle n'est pas une liste officielle CRIPEN et doit être relue : certains mots peuvent être polysémiques, contenir plusieurs sons cibles ou demander un découpage adapté à la progression de classe. Les découpages syllabiques sont des aides de lecture indicatives : ils doivent être relus et validés par un enseignant selon la progression CRIPEN et les objectifs de la séance. La synthèse vocale dépend des voix installées sur Android. Aucun code, enregistrement ou visuel propriétaire des applications citées en inspiration n'est repris.
