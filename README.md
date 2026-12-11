@@ -76,3 +76,18 @@ Le module **Mon parcours de lecture syllabique** complète le parcours débutant
 - Séances courtes recommandées : 10 à 15 minutes, accompagnées par un adulte.
 - Contenus originaux inspirés des principes pédagogiques syllabiques ; aucun texte ou page de méthode commerciale n'est reproduit.
 - Le parcours complète le manuel CRIPEN et ne le remplace pas. L'ordre des sons doit être rapproché de la progression réellement suivie en classe, notamment des textes et sons travaillés dans *La Caravane de français – 2ème année* (CRIPEN).
+
+
+## Parcours Français CRIPEN — 2ème année
+
+Un module complémentaire est disponible dans `www/reading-cripen-2e.js` et intégré à `www/index.html`.
+
+- Progression de 30 semaines réparties sur les 4 modules du manuel `La Caravane de Français — 2ème année` (CRIPEN, édition 2020).
+- Correspondance des sons et actes de langage avec le sommaire du manuel : graphies complexes, sons, expression orale et situations de communication.
+- Organisation hebdomadaire du dimanche au jeudi : écoute/reconnaissance, syllabes et mots, lecture/compréhension, expression et écriture, dictée/révision.
+- Textes, phrases et questions de compréhension rédigés spécialement pour l’application ; aucun texte du manuel ou du livret n’est reproduit.
+- Progression terminée enregistrée localement sur l’appareil.
+
+Références pédagogiques de conception : manuel CRIPEN 2ème année, édition 2020, et Livret d’activités Français 2ème année, édition 2021. Ce module est un complément d’entraînement et doit être utilisé en cohérence avec la progression de la classe.
+
+**À vérifier avant diffusion :** revue pédagogique des formulations et exercices, tests dans le navigateur et sur APK Android, puis vérification de l’audio et de la sauvegarde locale.
