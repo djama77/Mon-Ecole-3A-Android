@@ -41,3 +41,9 @@
   .speechi-word-row{align-items:stretch}
   .speechi-listen{min-width:100%}
 }
+
+/* Histoires courtes originales et pictogrammes de lecture */
+.speechi-story-hero{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#edf6ff;margin:8px 0}
+.speechi-story-picture{display:grid;place-items:center;flex:0 0 64px;height:64px;border-radius:14px;background:#fff;font-size:38px}
+.speechi-story-hero strong{font-size:19px;color:#173b5b}
+.speechi-story-text{font-size:19px;line-height:1.65;padding:12px;background:#fffdf4;border-left:4px solid #e8b34b;border-radius:8px}
