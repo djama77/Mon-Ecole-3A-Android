@@ -122,7 +122,8 @@ La première banque de démonstration couvre six sons : OU, OI, AN, ON, CH et IN
 Le module `www/reading-speechi.js` propose un atelier autonome, utilisable au tactile :
 - Trois niveaux : **Débutant**, **Intermédiaire** et **Confirmé**. Le niveau choisi est mémorisé sur l'appareil.
 - Six familles de sons/graphies de démonstration : OU, OI, AN, ON, CH et IN.
-- Une banque élargie de **300 entrées mot/découpage** réparties entre six familles de sons (OU, OI, AN, ON, CH et IN), avec écoute via la synthèse vocale française disponible sur l'appareil. Le niveau « Banque complète » affiche jusqu'à 50 entrées par famille.
+- Une banque élargie de **300 entrées mot/découpage** réparties entre six familles de sons (OU, OI, AN, ON, CH et IN), avec écoute via la synthèse vocale française disponible sur l'appareil. Le niveau « Banque complète » affiche 50 entrées par famille.
+- Six petites histoires originales, une par famille de sons, accompagnées d'un pictogramme symbolique, d'une lecture audio et de deux questions de compréhension.
 - Association graphème/son, repérage du son dans un mot, construction d'un mot par sélection de syllabes, vocabulaire et tracé libre au doigt.
 - La progression d'un son n'est marquée comme maîtrisée qu'après réussite des quatre activités principales ; les résultats restent locaux à l'appareil.
 
