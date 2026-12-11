@@ -8,8 +8,8 @@ Projet Capacitor Android pour consultation de sept guides CRIPEN et photographie
 - Reconnaissance OCR du texte latin via ML Kit embarqué.
 - Correcteur local **arithmétique simple** (+, -, ×, ÷), sans modèle IA génératif.
 
-## Ajouter les sept PDF (obligatoire avant compilation)
-Déposer ces fichiers dans `www/guides/` :
+## Ajouter les sept PDF CRIPEN (facultatif pour l'APK de test)
+Pour inclure les guides dans l'application, déposer ces fichiers dans `www/guides/` :
 
 - `francais.pdf`
 - `mathematiques.pdf`
@@ -19,10 +19,10 @@ Déposer ces fichiers dans `www/guides/` :
 - `emci.pdf`
 - `histoire_geographie.pdf`
 
-Ils sont fournis dans [le ZIP source de cette conversation] (pas automatiquement accessibles depuis GitHub). Le workflow refuse de compiler lorsque ces fichiers manquent, pour éviter de distribuer un APK incomplet.
+Les fichiers PDF ne sont pas présents dans la branche GitHub vérifiée. Une compilation de test peut néanmoins être lancée sans eux : le lecteur affichera un message indiquant que les guides ne sont pas inclus, tandis que les modules de lecture intégrés resteront accessibles. Pour produire une version complète avec les guides hors ligne, ajouter les sept PDF puis lancer le workflow avec l'option `include_guides` activée. Vérifier les droits de redistribution avant de publier ces documents.
 
 ## APK
-Sur GitHub : **Actions → Android APK hors ligne → Run workflow**, puis récupérer `Mon_Ecole_3A_V3_Android_APK` dans les artifacts après réussite.
+Sur GitHub : **Actions → Android APK hors ligne → Run workflow**. Pour un APK de test sans guides, laisser `include_guides` désactivé. Pour un APK complet avec les guides, activer cette option après avoir ajouté les sept PDF. Récupérer `Mon_Ecole_3A_V3_Android_APK` dans les artifacts après réussite.
 
 ## Limites
 La correction automatique de toutes les matières, des schémas et de l'écriture arabe nécessite encore un véritable modèle multimodal local, absent de cette V3. Les fichiers PDF d'origine doivent également être testés sur Android, car certains semblent mal formés.
